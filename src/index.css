@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-obsidian: #080a09;
+  --color-surface: #111513;
+  --color-grid-line: #121815;
+  --color-emerald-accent: #22c55e;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #080a09;
+    color: #f8fafc;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #080a09;
+    color: #f8fafc;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Lenis smooth scroll base integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* High-tech obsidian grid & radial emerald glow backdrop */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, #121815 1px, transparent 1px),
+    linear-gradient(to bottom, #121815 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-tech-perspective {
+  background-image:
+    linear-gradient(to right, rgba(18, 24, 21, 0.9) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 24, 21, 0.9) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(700px) rotateX(62deg) scale(1.8);
+  transform-origin: top center;
+}
+
+.glass-panel {
+  background-color: rgba(17, 21, 19, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
